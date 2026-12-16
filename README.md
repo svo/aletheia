@@ -38,7 +38,7 @@ Docker image running an [OpenClaw](https://docs.openclaw.ai) gateway with web se
 
 | What | Where | Currently |
 |---|---|---|
-| OpenClaw | `roles/openclaw/defaults/main.yml` → `openclaw_version` | `2026.9.37` |
+| OpenClaw | `roles/openclaw/defaults/main.yml` → `openclaw_version` | `2026.10.35` |
 | Node.js (all three images) | `roles/node/defaults/main.yml` → `node_major` + `node_minimum_version` | `26`, at least `26.12.1` |
 
 OpenClaw is pinned, so a scheduled build installs the same release every time. To move it, change
@@ -48,8 +48,8 @@ OpenClaw is pinned, so a scheduled build installs the same release every time. T
 npm view openclaw@<version> engines
 ```
 
-OpenClaw checks the Node.js version at startup and exits on anything else; 2026.9.37 wants
-`>=24.22.1 <25 || >=26.12.1`. `roles/node` installs one major for the service, builder and
+OpenClaw checks the Node.js version at startup and exits on anything else; 2026.10.35 wants
+`>=24.16.0 <25 || >=26.1.0`. `roles/node` installs one major for the service, builder and
 development images alike, from NodeSource's `node_<major>.x` repository, and the build fails if
 the Node.js it installed is older than `node_minimum_version` or outside that major. To move Node.js
 to another major, set `node_major` and `node_minimum_version`, and add the major being left to
